@@ -125,7 +125,8 @@
         </Reference>
         <Reference Include="SabersCore">
           <Private>false</Private>
-          <HintPath>$(BeatSaberDir)\Plugins\SabersCore.dll</HintPath>
+          <HintPath Condition="'$(SabersCorePath)' == ''">$(BeatSaberDir)\Plugins\SabersCore.dll</HintPath>
+          <HintPath Condition="'$(SabersCorePath)' != ''">$(SabersCorePath)</HintPath>
         </Reference>
         <Reference Include="SaberTrail" publicize="True">
           <HintPath>$(BeatSaberDir)\Beat Saber_Data\Managed\SaberTrail.dll</HintPath>
