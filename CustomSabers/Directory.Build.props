@@ -7,8 +7,8 @@
 		<PluginId>CustomSabersLite</PluginId>
 		<PluginName>CustomSabersLite</PluginName>
 		<Authors>qqrz997</Authors>
-		<Version>1.0.4</Version>
-		<GameVersion>1.46.0</GameVersion>
+		<Version>1.0.4+modpack.1</Version>
+		<GameVersion>1.47.0</GameVersion>
 		<Description>Allows replacement of the default sabers with custom sabers.</Description>
 	</PropertyGroup>
 
