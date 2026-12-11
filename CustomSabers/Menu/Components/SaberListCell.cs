@@ -116,6 +116,7 @@ internal class SaberListCell : TableCell
         favouriteIconTransform.offsetMin = new(-6.5f, -1.9f);
         favouriteIconTransform.offsetMax = new(-2.7f, 1.9f);
         
+        RemoveForeignChildren(saberListCell);
         DestroyImmediate(originalTableCell);
 
         StandardCellPrefab = saberListCell;
@@ -173,10 +174,43 @@ internal class SaberListCell : TableCell
         favouriteIconTransform.offsetMin = new(-6.5f, -1.9f);
         favouriteIconTransform.offsetMax = new(-2.7f, 1.9f);
         
+        RemoveForeignChildren(saberListCell);
         DestroyImmediate(originalTableCell);
 
         SimpleCellPrefab = saberListCell;
         return Instantiate(SimpleCellPrefab);
+    }
+
+    /// <summary>
+    /// Other mods (e.g. LevelListExtension) may add their own objects to the level list cells we clone.
+    /// Remove every object that isn't one of the components we use, an ancestor of one, or a descendant of one.
+    /// </summary>
+    private static void RemoveForeignChildren(SaberListCell cell)
+    {
+        var root = cell.transform;
+        var kept = new[]
+        {
+            cell.backgroundImage.transform,
+            cell.icon.transform,
+            cell.mainText.transform,
+            cell.subText.transform,
+            cell.favoriteImage.transform
+        };
+
+        var toRemove = new System.Collections.Generic.List<GameObject>();
+        CollectForeign(root);
+        foreach (var go in toRemove) DestroyImmediate(go);
+        return;
+
+        void CollectForeign(Transform parent)
+        {
+            foreach (Transform child in parent)
+            {
+                if (System.Array.Exists(kept, k => k == child)) continue; // keep it and everything under it
+                if (System.Array.Exists(kept, k => k.IsChildOf(child))) CollectForeign(child);
+                else toRemove.Add(child.gameObject);
+            }
+        }
     }
 
     public const float StandardCellSize = 8.5f;
